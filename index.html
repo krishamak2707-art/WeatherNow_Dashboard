@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherNow | Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app-container">
+
+        <!-- Left Section -->
+        <section class="welcome-section">
+            <div class="brand">☀ WeatherNow</div>
+
+            <div class="welcome-content">
+                <p class="tagline">YOUR WEATHER COMPANION</p>
+                <h1>Discover the<br>weather around you.</h1>
+                <p class="description">
+                    Stay connected with the sky.
+                    Explore weather conditions and plan
+                    your day with confidence.
+                </p>
+            </div>
+
+            <p class="footer-text">Designed for everyday explorers.</p>
+        </section>
+
+        <!-- Right Section -->
+        <section class="dashboard-section">
+
+            <header class="top-bar">
+                <div>
+                    <p class="small-heading">WEATHER DASHBOARD</p>
+                    <h2>Today's Overview</h2>
+                </div>
+
+                <div class="date-box">MONDAY, 08 DEC</div>
+            </header>
+
+            <!-- Search -->
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text" placeholder="Search for a city...">
+                <button>Search</button>
+            </div>
+
+            <!-- Current Weather -->
+            <div class="weather-card">
+                <div class="weather-info">
+                    <p class="location">AHMEDABAD, INDIA</p>
+                    <h1>28°</h1>
+                    <h3>Sunny Day</h3>
+                    <p class="feels-like">Feels like 30°C</p>
+                </div>
+
+                <div class="weather-icon">☀️</div>
+            </div>
+
+            <!-- Weather Details -->
+            <div class="details-grid">
+
+                <div class="detail-card">
+                    <span>💧</span>
+                    <p>Humidity</p>
+                    <h3>65%</h3>
+                </div>
+
+                <div class="detail-card">
+                    <span>🌬️</span>
+                    <p>Wind Speed</p>
+                    <h3>12 km/h</h3>
+                </div>
+
+                <div class="detail-card">
+                    <span>🌡️</span>
+                    <p>Pressure</p>
+                    <h3>1012 hPa</h3>
+                </div>
+
+                <div class="detail-card">
+                    <span>☀️</span>
+                    <p>UV Index</p>
+                    <h3>5 Moderate</h3>
+                </div>
+
+            </div>
+
+            <!-- Forecast -->
+            <div class="forecast-section">
+                <h3>7-Day Forecast</h3>
+
+                <div class="forecast-list">
+                    <div>Tue <span>☀️</span> 29°</div>
+                    <div>Wed <span>🌤️</span> 27°</div>
+                    <div>Thu <span>🌧️</span> 25°</div>
+                    <div>Fri <span>☀️</span> 30°</div>
+                    <div>Sat <span>⛅</span> 28°</div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
