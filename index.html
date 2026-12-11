@@ -4,106 +4,251 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WeatherNow | Weather Dashboard</title>
+    <title>WeatherNow | Modern Weather Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <main class="app-container">
+<div class="app">
 
-        <!-- Left Section -->
-        <section class="welcome-section">
-            <div class="brand">☀ WeatherNow</div>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
 
-            <div class="welcome-content">
-                <p class="tagline">YOUR WEATHER COMPANION</p>
-                <h1>Discover the<br>weather around you.</h1>
-                <p class="description">
-                    Stay connected with the sky.
-                    Explore weather conditions and plan
-                    your day with confidence.
-                </p>
-            </div>
+        <div class="logo">
+            <span>✳</span> WeatherNow
+        </div>
 
-            <p class="footer-text">Designed for everyday explorers.</p>
-        </section>
+        <p class="menu-title">MENU</p>
 
-        <!-- Right Section -->
-        <section class="dashboard-section">
+        <nav>
+            <a href="#dashboard" class="active">⌂ Dashboard</a>
+            <a href="#hourly">◷ Hourly Forecast</a>
+            <a href="#forecast">☀ 7 Days Forecast</a>
+            <a href="#cities">⌖ Saved Cities</a>
+            <a href="#settings">⚙ Settings</a>
+        </nav>
 
-            <header class="top-bar">
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">W</div>
                 <div>
-                    <p class="small-heading">WEATHER DASHBOARD</p>
-                    <h2>Today's Overview</h2>
+                    <strong>WeatherNow</strong>
+                    <small>Your Weather Companion</small>
                 </div>
+            </div>
+            <p>© 2026 WeatherNow</p>
+        </div>
 
-                <div class="date-box">MONDAY, 08 DEC</div>
-            </header>
+    </aside>
 
-            <!-- Search -->
-            <div class="search-box">
-                <span>⌕</span>
-                <input type="text" placeholder="Search for a city...">
-                <button>Search</button>
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">WEATHER DASHBOARD</span>
+                <h1>Today's Overview</h1>
+            </div>
+        </header>
+
+        <!-- SEARCH -->
+        <section class="search-bar">
+            <span>⌕</span>
+            <input type="text" placeholder="Search for a city...">
+            <button type="button">Search</button>
+        </section>
+
+        <!-- CURRENT WEATHER -->
+        <section class="current-weather">
+            <div>
+                <span class="location">AHMEDABAD, INDIA</span>
+                <h2>28°C</h2>
+                <h3>☀ Sunny Day</h3>
+                <p>Feels like 30°C</p>
             </div>
 
-            <!-- Current Weather -->
-            <div class="weather-card">
-                <div class="weather-info">
-                    <p class="location">AHMEDABAD, INDIA</p>
-                    <h1>28°</h1>
-                    <h3>Sunny Day</h3>
-                    <p class="feels-like">Feels like 30°C</p>
-                </div>
+            <div class="weather-icon">☀️</div>
+        </section>
 
-                <div class="weather-icon">☀️</div>
+        <!-- WEATHER DETAILS -->
+        <section class="details-grid">
+
+            <article class="detail-card">
+                <span>💧</span>
+                <p>Humidity</p>
+                <h3>65%</h3>
+            </article>
+
+            <article class="detail-card">
+                <span>🌬️</span>
+                <p>Wind Speed</p>
+                <h3>12 km/h</h3>
+            </article>
+
+            <article class="detail-card">
+                <span>🌡️</span>
+                <p>Pressure</p>
+                <h3>1015 hPa</h3>
+            </article>
+
+            <article class="detail-card">
+                <span>☀️</span>
+                <p>UV Index</p>
+                <h3>5 Moderate</h3>
+            </article>
+
+        </section>
+
+        <!-- HOURLY FORECAST -->
+        <section class="section-card" id="hourly">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">TODAY</span>
+                    <h2>Hourly Forecast</h2>
+                </div>
+                <span class="small-label">24 Hours</span>
             </div>
 
-            <!-- Weather Details -->
-            <div class="details-grid">
-
-                <div class="detail-card">
-                    <span>💧</span>
-                    <p>Humidity</p>
-                    <h3>65%</h3>
-                </div>
-
-                <div class="detail-card">
-                    <span>🌬️</span>
-                    <p>Wind Speed</p>
-                    <h3>12 km/h</h3>
-                </div>
-
-                <div class="detail-card">
-                    <span>🌡️</span>
-                    <p>Pressure</p>
-                    <h3>1012 hPa</h3>
-                </div>
-
-                <div class="detail-card">
-                    <span>☀️</span>
-                    <p>UV Index</p>
-                    <h3>5 Moderate</h3>
-                </div>
-
-            </div>
-
-            <!-- Forecast -->
-            <div class="forecast-section">
-                <h3>7-Day Forecast</h3>
-
-                <div class="forecast-list">
-                    <div>Tue <span>☀️</span> 29°</div>
-                    <div>Wed <span>🌤️</span> 27°</div>
-                    <div>Thu <span>🌧️</span> 25°</div>
-                    <div>Fri <span>☀️</span> 30°</div>
-                    <div>Sat <span>⛅</span> 28°</div>
-                </div>
+            <div class="hourly-grid">
+                <div><p>Now</p><span>☀️</span><strong>28°</strong></div>
+                <div><p>10 AM</p><span>🌤️</span><strong>30°</strong></div>
+                <div><p>12 PM</p><span>☀️</span><strong>32°</strong></div>
+                <div><p>2 PM</p><span>☀️</span><strong>34°</strong></div>
+                <div><p>4 PM</p><span>🌤️</span><strong>31°</strong></div>
+                <div><p>6 PM</p><span>🌙</span><strong>27°</strong></div>
             </div>
 
         </section>
+
+        <!-- DAY AND NIGHT -->
+        <section class="day-night-grid">
+
+            <article class="day-card">
+                <span>☀️ DAY WEATHER</span>
+                <h2>32°C</h2>
+                <p>Sunny Conditions</p>
+                <small>Sunrise: 06:45 AM</small>
+            </article>
+
+            <article class="night-card">
+                <span>🌙 NIGHT WEATHER</span>
+                <h2>22°C</h2>
+                <p>Clear Night</p>
+                <small>Sunset: 06:15 PM</small>
+            </article>
+
+        </section>
+
+        <!-- 7 DAYS FORECAST -->
+        <section class="section-card" id="forecast">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">UPCOMING WEATHER</span>
+                    <h2>7 Days Forecast</h2>
+                </div>
+                <span class="small-label">This Week</span>
+            </div>
+
+            <div class="forecast-list">
+                <div><strong>Monday</strong><span>☀️ Sunny</span><b>32° / 22°</b></div>
+                <div><strong>Tuesday</strong><span>🌤️ Partly Cloudy</span><b>31° / 21°</b></div>
+                <div><strong>Wednesday</strong><span>☁️ Cloudy</span><b>29° / 20°</b></div>
+                <div><strong>Thursday</strong><span>🌧️ Rainy</span><b>27° / 19°</b></div>
+                <div><strong>Friday</strong><span>🌤️ Partly Cloudy</span><b>30° / 21°</b></div>
+                <div><strong>Saturday</strong><span>☀️ Sunny</span><b>33° / 22°</b></div>
+                <div><strong>Sunday</strong><span>☀️ Sunny</span><b>34° / 23°</b></div>
+            </div>
+
+        </section>
+
+        <!-- SAVED CITIES -->
+        <section class="section-card" id="cities">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR LOCATIONS</span>
+                    <h2>Saved Cities</h2>
+                </div>
+            </div>
+
+            <div class="city-grid">
+                <div class="city-card"><strong>Ahmedabad</strong><span>☀️ 28°C</span></div>
+                <div class="city-card"><strong>Mumbai</strong><span>🌤️ 30°C</span></div>
+                <div class="city-card"><strong>Delhi</strong><span>☁️ 24°C</span></div>
+            </div>
+
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="section-card" id="settings">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">PERSONALIZE</span>
+                    <h2>Dashboard Settings</h2>
+                </div>
+                <span>⚙️</span>
+            </div>
+
+            <div class="settings-list">
+
+                <div class="setting-item">
+                    <div>
+                        <strong>Temperature Unit</strong>
+                        <p>Choose your preferred temperature unit</p>
+                    </div>
+                    <select>
+                        <option>Celsius (°C)</option>
+                        <option>Fahrenheit (°F)</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <div>
+                        <strong>Wind Speed Unit</strong>
+                        <p>Select wind measurement unit</p>
+                    </div>
+                    <select>
+                        <option>km/h</option>
+                        <option>m/s</option>
+                        <option>mph</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <div>
+                        <strong>Time Format</strong>
+                        <p>Choose your preferred clock format</p>
+                    </div>
+                    <select>
+                        <option>12 Hours</option>
+                        <option>24 Hours</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <div>
+                        <strong>Weather Notifications</strong>
+                        <p>Weather alerts and updates</p>
+                    </div>
+                    <span class="coming-soon">Coming Soon</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer" id="about">
+            <h3>WeatherNow</h3>
+            <p>Your everyday weather companion.</p>
+        </footer>
+
     </main>
 
-    <script src="script.js"></script>
+</div>
+
 </body>
 </html>
