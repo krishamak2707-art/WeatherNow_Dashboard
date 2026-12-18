@@ -1,18 +1,26 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WeatherNow — a modern glass-style weather dashboard with hourly and 7-day forecasts.">
+    <meta name="color-scheme" content="dark light">
     <title>WeatherNow | Modern Weather Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<!-- CSS-only theme switch (checkbox hidden, label button toggles it) -->
+<input type="checkbox" id="theme-toggle" class="theme-checkbox">
+
 <div class="app">
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+            ☰
+        </button>
 
         <div class="logo">
             <span>✳</span> WeatherNow
@@ -20,7 +28,7 @@
 
         <p class="menu-title">MENU</p>
 
-        <nav>
+        <nav id="sidebarNav">
             <a href="#dashboard" class="active">⌂ Dashboard</a>
             <a href="#hourly">◷ Hourly Forecast</a>
             <a href="#forecast">☀ 7 Days Forecast</a>
@@ -49,14 +57,15 @@
                 <span class="eyebrow">WEATHER DASHBOARD</span>
                 <h1>Today's Overview</h1>
             </div>
+            <label class="theme-button" for="theme-toggle">🌓 Theme</label>
         </header>
 
         <!-- SEARCH -->
-        <section class="search-bar">
+        <div class="search-bar" role="search">
             <span>⌕</span>
-            <input type="text" placeholder="Search for a city...">
-            <button type="button">Search</button>
-        </section>
+            <input type="text" id="citySearch" placeholder="Search for a city..." aria-label="Search for a city" autocomplete="off">
+            <button type="button" id="searchBtn">Search</button>
+        </div>
 
         <!-- CURRENT WEATHER -->
         <section class="current-weather">
@@ -67,32 +76,32 @@
                 <p>Feels like 30°C</p>
             </div>
 
-            <div class="weather-icon">☀️</div>
+            <div class="weather-icon" aria-hidden="true">☀️</div>
         </section>
 
         <!-- WEATHER DETAILS -->
         <section class="details-grid">
 
             <article class="detail-card">
-                <span>💧</span>
+                <span aria-hidden="true">💧</span>
                 <p>Humidity</p>
                 <h3>65%</h3>
             </article>
 
             <article class="detail-card">
-                <span>🌬️</span>
+                <span aria-hidden="true">🌬️</span>
                 <p>Wind Speed</p>
                 <h3>12 km/h</h3>
             </article>
 
             <article class="detail-card">
-                <span>🌡️</span>
+                <span aria-hidden="true">🌡️</span>
                 <p>Pressure</p>
                 <h3>1015 hPa</h3>
             </article>
 
             <article class="detail-card">
-                <span>☀️</span>
+                <span aria-hidden="true">☀️</span>
                 <p>UV Index</p>
                 <h3>5 Moderate</h3>
             </article>
@@ -174,9 +183,9 @@
             </div>
 
             <div class="city-grid">
-                <div class="city-card"><strong>Ahmedabad</strong><span>☀️ 28°C</span></div>
-                <div class="city-card"><strong>Mumbai</strong><span>🌤️ 30°C</span></div>
-                <div class="city-card"><strong>Delhi</strong><span>☁️ 24°C</span></div>
+                <div class="city-card" role="button" tabindex="0"><strong>Ahmedabad</strong><span>☀️ 28°C</span></div>
+                <div class="city-card" role="button" tabindex="0"><strong>Mumbai</strong><span>🌤️ 30°C</span></div>
+                <div class="city-card" role="button" tabindex="0"><strong>Delhi</strong><span>☁️ 24°C</span></div>
             </div>
 
         </section>
@@ -199,7 +208,7 @@
                         <strong>Temperature Unit</strong>
                         <p>Choose your preferred temperature unit</p>
                     </div>
-                    <select>
+                    <select id="tempUnit" aria-label="Temperature unit">
                         <option>Celsius (°C)</option>
                         <option>Fahrenheit (°F)</option>
                     </select>
@@ -210,7 +219,7 @@
                         <strong>Wind Speed Unit</strong>
                         <p>Select wind measurement unit</p>
                     </div>
-                    <select>
+                    <select id="windUnit" aria-label="Wind speed unit">
                         <option>km/h</option>
                         <option>m/s</option>
                         <option>mph</option>
@@ -222,7 +231,7 @@
                         <strong>Time Format</strong>
                         <p>Choose your preferred clock format</p>
                     </div>
-                    <select>
+                    <select id="timeFormat" aria-label="Time format">
                         <option>12 Hours</option>
                         <option>24 Hours</option>
                     </select>
@@ -231,9 +240,16 @@
                 <div class="setting-item">
                     <div>
                         <strong>Weather Notifications</strong>
-                        <p>Weather alerts and updates</p>
+                        <p>Weather alerts and updates (demo)</p>
                     </div>
-                    <span class="coming-soon">Coming Soon</span>
+                    <div class="notification-controls">
+                        <label class="switch">
+                            <input type="checkbox" id="notifyToggle" aria-label="Enable weather notifications">
+                            <span class="slider"></span>
+                        </label>
+                        
+                    </div><button type="button" class="setting-action" id="testNotify">
+                      Notify Me</button>
                 </div>
 
             </div>
@@ -249,6 +265,7 @@
     </main>
 
 </div>
+<script src="script.js"></script>
 
 </body>
 </html>
