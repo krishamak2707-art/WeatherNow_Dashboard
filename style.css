@@ -473,6 +473,89 @@ body:has(#theme-toggle:checked) {
     font-weight: bold;
 }
 
+.city-card {
+    position: relative;
+}
+
+.city-remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.city-remove:hover {
+    background: #d9534f;
+    color: #fff;
+}
+
+.city-empty {
+    grid-column: 1 / -1;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 8px 0;
+}
+
+.city-add-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.city-add-form input {
+    width: 170px;
+    min-width: 0;
+    background: var(--surface-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    outline: none;
+}
+
+.city-add-form input::placeholder {
+    color: var(--muted);
+}
+
+.city-add-form input:focus {
+    border-color: var(--blue);
+}
+
+.city-add-form button {
+    border: none;
+    border-radius: 10px;
+    padding: 11px 16px;
+    background: var(--blue);
+    color: #071b2a;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.city-add-form button.is-loading {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.85;
+    cursor: wait;
+}
+
+.city-add-form button:disabled {
+    pointer-events: none;
+}
+
 /* SETTINGS */
 
 .settings-list {
@@ -599,6 +682,15 @@ body:has(#theme-toggle:checked) {
     font-size: 11px;
 }
 
+.footer a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
 /* RESPONSIVE DESIGN */
 
 @media (max-width: 1000px) {
@@ -694,6 +786,15 @@ body:has(#theme-toggle:checked) {
 
     .city-grid {
         grid-template-columns: 1fr;
+    }
+
+    .city-add-form {
+        width: 100%;
+    }
+
+    .city-add-form input {
+        flex: 1;
+        width: auto;
     }
 
     .forecast-list div {
@@ -1227,4 +1328,97 @@ body:has(#theme-toggle:checked) .toast {
 
 .setting-action {
     min-width: 110px;
+}
+
+/* ===== LIVE API: LOADING & STATUS STATES ===== */
+
+.data-status {
+    margin: -16px 0 20px;
+    font-size: 12px;
+    color: var(--muted);
+    min-height: 17px;
+}
+
+.data-status.is-live {
+    color: var(--blue);
+}
+
+.data-status.is-loading {
+    color: var(--muted);
+}
+
+.data-status.is-error {
+    color: #ff9b9b;
+}
+
+body.light .data-status.is-error,
+body:has(#theme-toggle:checked) .data-status.is-error {
+    color: #c0392b;
+}
+
+.search-bar button.is-loading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    opacity: 0.85;
+    cursor: wait;
+}
+
+.search-bar button:disabled {
+    pointer-events: none;
+}
+
+.forecast-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.source-badge {
+    font-size: 11px;
+    color: var(--blue);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+}
+
+.source-badge.is-offline {
+    color: #ff9b9b;
+}
+
+body.light .source-badge.is-offline,
+body:has(#theme-toggle:checked) .source-badge.is-offline {
+    color: #c0392b;
+}
+
+.status-retry {
+    margin-left: 10px;
+    padding: 2px 9px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface-light);
+    color: var(--blue);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.status-retry:hover {
+    border-color: var(--blue);
+}
+
+.spinner {
+    width: 14px;
+    height: 14px;
+    display: inline-block;
+    border: 2px solid rgba(7, 27, 42, 0.28);
+    border-top-color: #071b2a;
+    border-radius: 50%;
+    animation: weathernow-spin 0.7s linear infinite;
+}
+
+@keyframes weathernow-spin {
+    to { transform: rotate(360deg); }
 }

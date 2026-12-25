@@ -6,7 +6,7 @@
     <meta name="description" content="WeatherNow — a modern glass-style weather dashboard with hourly and 7-day forecasts.">
     <meta name="color-scheme" content="dark light">
     <title>WeatherNow | Modern Weather Dashboard</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -63,9 +63,10 @@
         <!-- SEARCH -->
         <div class="search-bar" role="search">
             <span>⌕</span>
-            <input type="text" id="citySearch" placeholder="Search for a city..." aria-label="Search for a city" autocomplete="off">
+            <input type="text" id="citySearch" placeholder="Search any city in the world..." aria-label="Search for a city" autocomplete="off">
             <button type="button" id="searchBtn">Search</button>
         </div>
+        <p class="data-status" id="dataStatus" role="status" aria-live="polite"></p>
 
         <!-- CURRENT WEATHER -->
         <section class="current-weather">
@@ -157,7 +158,10 @@
                     <span class="eyebrow">UPCOMING WEATHER</span>
                     <h2>7 Days Forecast</h2>
                 </div>
-                <span class="small-label">This Week</span>
+                <div class="forecast-meta">
+                    <span class="small-label">↑ High / ↓ Low</span>
+                    <span class="source-badge" id="forecastSource">● Live · Open-Meteo</span>
+                </div>
             </div>
 
             <div class="forecast-list">
@@ -180,13 +184,13 @@
                     <span class="eyebrow">YOUR LOCATIONS</span>
                     <h2>Saved Cities</h2>
                 </div>
+                <form class="city-add-form" id="cityAddForm">
+                    <input type="text" id="cityAddInput" placeholder="Add a city..." aria-label="City name to add" autocomplete="off">
+                    <button type="submit" id="cityAddBtn">+ Add</button>
+                </form>
             </div>
 
-            <div class="city-grid">
-                <div class="city-card" role="button" tabindex="0"><strong>Ahmedabad</strong><span>☀️ 28°C</span></div>
-                <div class="city-card" role="button" tabindex="0"><strong>Mumbai</strong><span>🌤️ 30°C</span></div>
-                <div class="city-card" role="button" tabindex="0"><strong>Delhi</strong><span>☁️ 24°C</span></div>
-            </div>
+            <div class="city-grid"></div>
 
         </section>
 
@@ -239,17 +243,16 @@
 
                 <div class="setting-item">
                     <div>
-                        <strong>Weather Notifications</strong>
-                        <p>Weather alerts and updates (demo)</p>
+                        <strong>Live Weather Alerts</strong>
+                        <p>Rain, storm, wind, UV &amp; temperature alerts from Open-Meteo</p>
                     </div>
                     <div class="notification-controls">
                         <label class="switch">
-                            <input type="checkbox" id="notifyToggle" aria-label="Enable weather notifications">
+                            <input type="checkbox" id="notifyToggle" aria-label="Enable live weather alerts">
                             <span class="slider"></span>
                         </label>
-                        
-                    </div><button type="button" class="setting-action" id="testNotify">
-                      Notify Me</button>
+                        <button type="button" class="setting-action" id="testNotify">Notify Me</button>
+                    </div>
                 </div>
 
             </div>
@@ -260,12 +263,13 @@
         <footer class="footer" id="about">
             <h3>WeatherNow</h3>
             <p>Your everyday weather companion.</p>
+            <small>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></small>
         </footer>
 
     </main>
 
 </div>
-<script src="script.js"></script>
+<script src="script.js?v=8"></script>
 
 </body>
 </html>
